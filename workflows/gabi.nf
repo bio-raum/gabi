@@ -156,7 +156,7 @@ workflow GABI {
     // ch_ont_reads_only   = GROUP_READS.out.ont_only
     // ch_pb_reads_only    = GROUP_READS.out.pacbio_only
     ch_pb_hybrid_reads  = GROUP_READS.out.pacbio_hybrid
-    ch_dragonflye       = GROUP_READS.out.dragonflye9
+    ch_dragonflye       = GROUP_READS.out.dragonflye
 
     /*
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
