@@ -311,11 +311,11 @@ def main(input_path, refs_path, output_path):
     data["qc"]["call"] = status["missing"]
 
     fail_categories = [
-        "confindr_illumina", 
-        "quast_contigs", 
-        "coverage_total_mean", 
-        "read_hit1_species_fraction_ILLUMINA", 
-        "read_hit1_species_fraction_NANOPORE", 
+        "confindr_illumina",
+        "quast_contigs",
+        "coverage_total_mean",
+        "read_hit1_species_fraction_ILLUMINA",
+        "read_hit1_species_fraction_NANOPORE",
         "taxonkit_genus_fraction"
     ]
 
