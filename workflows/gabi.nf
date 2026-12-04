@@ -36,6 +36,7 @@ include { ILLUMINA_ASSEMBLY }           from './../subworkflows/illumina_assembl
 include { ONT_ASSEMBLY }                from './../subworkflows/ont_assembly'
 include { PACBIO_ASSEMBLY }             from './../subworkflows/pacbio_assembly'
 include { ABRICATE_RUN }                from './../modules/abricate/run/main.nf'
+include { MD5SUM }                      from './../modules/md5sum'
 
 workflow GABI {
 
@@ -106,6 +107,19 @@ workflow GABI {
         'fasta'
     )
     ch_assemblies = ch_assemblies.mix(RENAME_EXTERNAL_CTG.out)
+
+    /*
+    Generate MD5 sums of all inputs
+    We group only by sample_id since meta hashes 
+    will differ by platform
+    */
+    MD5SUM(
+        INPUT_CHECK.out.reads.map { m, r -> 
+            [ [ sample_id: m.sample_id ], r ]
+        }.groupTuple().map {m, reads -> [ m, reads.flatten()]}
+    )
+    ch_versions = ch_versions.mix(MD5SUM.out.versions)
+    ch_report   = ch_report.mix(MD5SUM.out.checksum)
 
     /*
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -190,8 +204,7 @@ workflow GABI {
     ch_assemblies = ch_assemblies.mix(ONT_ASSEMBLY.out.assembly)
 
     /*
-    Option: Pacbio HiFi reads
-    Flye
+    Option: Pacbio including pilishing with and without short reads
     */
     PACBIO_ASSEMBLY(
         ch_pb_hybrid_reads,
