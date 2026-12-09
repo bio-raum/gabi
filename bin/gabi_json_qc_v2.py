@@ -10,6 +10,7 @@ STATUS = {
     "MISSING": "missing"
 }
 
+
 def bracken_stats(hits):
     """Aggregate Bracken taxonomic hits by genus."""
     genus_stats = {}
@@ -105,7 +106,7 @@ def check_thresholds(key, refs, query):
 def get_reference_data(ref_data, taxon):
     """Get reference data for the given taxon."""
     genus = taxon.split(" ")[0]
-    
+
     # Build reference list - more efficient approach
     this_refs = []
     if taxon in ref_data:
@@ -114,7 +115,7 @@ def get_reference_data(ref_data, taxon):
         this_refs.append(ref_data[genus])
     if "all Species" in ref_data:
         this_refs.append(ref_data["all Species"])
-    
+
     return this_refs
 
 
@@ -122,7 +123,7 @@ def process_confindr(data, refs, qc_calls):
     """Process confindr data."""
     taxon = data["taxon"]
     this_refs = get_reference_data(refs, taxon)
-    
+
     for platform, confindr in data["confindr"].items():
         if len(confindr) > 0:
             platform_contaminated = STATUS["MISSING"]
@@ -320,11 +321,11 @@ def set_overall_qc_call(qc_calls):
     qc_calls["call"] = STATUS["MISSING"]
 
     fail_categories = [
-        "confindr_illumina", 
-        "quast_contigs", 
-        "coverage_total_mean", 
-        "read_hit1_species_fraction_ILLUMINA", 
-        "read_hit1_species_fraction_NANOPORE", 
+        "confindr_illumina",
+        "quast_contigs",
+        "coverage_total_mean",
+        "read_hit1_species_fraction_ILLUMINA",
+        "read_hit1_species_fraction_NANOPORE",
         "taxonkit_genus_fraction"
     ]
 
@@ -348,7 +349,7 @@ def main(input_path, refs_path, output_path):
     ref_data = parse_json(refs_path)["thresholds"]
 
     taxon = data["taxon"]
-    
+
     # Get references for this taxon
     this_refs = get_reference_data(ref_data, taxon)
 
