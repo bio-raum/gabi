@@ -1,0 +1,19 @@
+# BUSCO version is: 5.3.0 
+# The lineage dataset is: bacteria_odb10 (Creation date: 2024-01-08, number of genomes: 4085, number of BUSCOs: 124)
+# Summarized benchmarking in BUSCO notation for file /work_syn/ngs/pipelines/gabi/dev/test_strains/work/eb/7ba606c809ab4c62772864acd1524b/Ecoli.fasta
+# BUSCO was run in mode: genome
+# Gene predictor used: prodigal
+
+	***** Results: *****
+
+	C:100.0%[S:100.0%,D:0.0%],F:0.0%,M:0.0%,n:124	   
+	124	Complete BUSCOs (C)			   
+	124	Complete and single-copy BUSCOs (S)	   
+	0	Complete and duplicated BUSCOs (D)	   
+	0	Fragmented BUSCOs (F)			   
+	0	Missing BUSCOs (M)			   
+	124	Total BUSCO groups searched		   
+
+Dependencies and versions:
+	hmmsearch: 3.1
+	prodigal: 2.6.3

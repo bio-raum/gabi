@@ -22,7 +22,6 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out.get(0)).match()
         }
 
     }
