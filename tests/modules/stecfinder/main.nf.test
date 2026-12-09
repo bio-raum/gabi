@@ -1,0 +1,34 @@
+nextflow_process {
+
+    name "Test Process STECFINDER"
+    script "modules/stecfinder/main.nf"
+    process "STECFINDER"
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                // define parameters here. Example:
+                // outdir = "tests/results"
+            }
+            process {
+                """
+                // define inputs of the process here. Example:
+                // input[0] = file("test-file.txt")
+                input[0] = Channel.of([ [sample_id:'Test'], file("${baseDir}/tests/assets/ecoli/Ecoli.fasta") ])
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            with(process.out.tsv) {
+                with(get(0)) {
+                    assert path(get(1)).md5 == "923f0b4d45d934f7371a565cace76d37"
+                }
+            }
+        }
+
+    }
+
+}

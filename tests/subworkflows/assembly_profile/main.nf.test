@@ -1,0 +1,38 @@
+nextflow_workflow {
+
+    name "Test Workflow ASSEMBLY_PROFILE"
+    script "subworkflows/assembly_profile/main.nf"
+    workflow "ASSEMBLY_PROFILE"
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                // define parameters here. Example:
+                // outdir = "tests/results"
+            }
+            workflow {
+                """
+                // define inputs of the workflow here. Example:
+                // input[0] = file("test-file.txt")
+                input[0] = channel.of( [ [sample_id:'Ecoli', taxon: 'Escherichia coli', single_end: true ], file("${baseDir}/tests/assets/ecoli/Ecoli.fasta")])
+                input[1] = file("/work_syn/references/gabi/1.2/kraken2/minikraken2_v2_8GB_201904_UPDATE/")
+                input[2] = file("/work_syn/references/gabi/1.2/checkm/checkm2_db_v3.dmnd")
+                input[3] = file("/work_syn/references/gabi/1.2/taxdb/")
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            with(workflow.out.report) {
+                with(get(0)) {
+                    assert path(get(1)).md5 == "432597fa04d617a05afb3bae82307d59"
+                }
+            }
+            
+        }
+
+    }
+
+}

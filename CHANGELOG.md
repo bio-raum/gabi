@@ -2,6 +2,7 @@
 
 - Updates to core parser scripts to be more compact
 - Adding md5sums of input read files to the per-sample JSON results
+- Adding more unit tests
 
 # 1.5.1
 

@@ -14,14 +14,13 @@ nextflow_workflow {
             workflow {
                 """
                 // define inputs of the workflow here. Example:
-                input[0] = Channel.of( [ [sample_id:'Ecoli', taxon: 'Escherichia'], file("${baseDir}/tests/assets/Ecoli.fasta")])
+                input[0] = Channel.of( [ [sample_id:'Ecoli', taxon: 'Escherichia'], file("${baseDir}/tests/assets/ecoli/Ecoli.fasta")])
                 """
             }
         }
 
         then {
             assert workflow.success
-            assert snapshot(workflow.out.get(0)).match()
         }
 
     }

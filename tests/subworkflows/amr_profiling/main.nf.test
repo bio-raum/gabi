@@ -16,7 +16,7 @@ nextflow_workflow {
             workflow {
                 """
                 // define inputs of the workflow here. Example:
-                input[0] = Channel.of( [ [sample_id:'Ecoli', taxon: 'Escherichia coli'], file("${baseDir}/tests/assets/Ecoli.fasta")])
+                input[0] = Channel.of( [ [sample_id:'Ecoli', taxon: 'Escherichia coli'], file("${baseDir}/tests/assets/ecoli/Ecoli.fasta")])
                 input[1] = file("${params.reference_base}/gabi/${params.reference_version}/amrfinder/latest")
                 input[2] = Channel.of(['resfinder'])
                 """
